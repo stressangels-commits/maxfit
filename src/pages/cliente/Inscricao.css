@@ -1,0 +1,67 @@
+.inscricao-form { max-width: 760px; }
+
+.inscricao-section {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+
+.inscricao-section h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--t1);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.radio-group { display: flex; gap: 24px; margin-top: 8px; }
+.radio-label { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--t2); cursor: pointer; }
+.radio-label input { accent-color: var(--g); }
+
+.checkbox-group { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.checkbox-label { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--t2); cursor: pointer; }
+.checkbox-label input { accent-color: var(--g); width: 16px; height: 16px; }
+
+.plano-select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+.plano-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 18px;
+  background: var(--bg1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.plano-option input { display: none; }
+.plano-option strong { font-size: 1rem; font-weight: 700; color: var(--t1); }
+.plano-option span { font-size: 0.82rem; color: var(--t3); }
+.plano-option.selected { border-color: var(--g); background: var(--g3); }
+.plano-option.selected strong { color: var(--g); }
+
+.inscricao-success { display: flex; align-items: center; justify-content: center; min-height: 60vh; }
+
+.success-box {
+  text-align: center;
+  background: var(--bg2);
+  border: 1px solid var(--gborder);
+  border-radius: var(--radius2);
+  padding: 48px 40px;
+  max-width: 440px;
+}
+
+.success-icon { font-size: 3.5rem; margin-bottom: 20px; }
+.success-box h2 { font-size: 1.6rem; font-weight: 800; color: var(--t1); margin-bottom: 12px; }
+.success-box p { color: var(--t3); font-size: 0.9rem; line-height: 1.7; margin-bottom: 28px; }
+
+@media (max-width: 600px) {
+  .plano-select-grid { grid-template-columns: 1fr; }
+}

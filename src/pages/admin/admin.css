@@ -1,0 +1,31 @@
+.inscricoes-stats {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.inscricao-detail { display: flex; flex-direction: column; gap: 0; }
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-key { color: var(--t3); font-weight: 600; flex-shrink: 0; min-width: 140px; }
+.detail-val { color: var(--t1); text-align: right; }
+
+@media (max-width: 1100px) {
+  .inscricoes-stats { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .inscricoes-stats { grid-template-columns: repeat(2, 1fr); }
+}

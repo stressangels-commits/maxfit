@@ -1,0 +1,83 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+/* Seção do formulário */
+.form-section {
+    background: #fff;
+    max-width: 500px;  /* Ajustando o tamanho máximo do formulário */
+    margin: 50px auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);  /* Aumentando a sombra para mais destaque */
+}
+
+/* Título do formulário */
+.form-section h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;  /* Aumentando o tamanho do título */
+    color: #333;
+}
+
+/* Agrupamento de campos do formulário */
+.form-group {
+    margin-bottom: 20px;  /* Aumentando o espaço entre os campos */
+}
+
+/* Estilo das labels dos campos */
+.form-group label {
+    display: block;
+    margin-bottom: 8px;  /* Espaçamento maior entre o label e o campo */
+    color: #333;
+    font-weight: bold;  /* Deixando as labels em negrito para mais destaque */
+}
+
+/* Estilo dos campos de entrada */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;  /* Aumentando o padding para um campo mais espaçoso */
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;  /* Borda mais arredondada para suavizar o visual */
+    box-sizing: border-box;
+    margin-top: 5px;  /* Distância entre o campo e o label */
+}
+
+/* Ajuste no estilo dos campos de checkbox e radio */
+.form-group input[type="checkbox"],
+.form-group input[type="radio"] {
+    width: auto;
+    margin-right: 10px;  /* Espaço entre o checkbox/radio e o label */
+}
+
+/* Estilo do botão */
+.form-group button {
+    display: block;
+    width: 100%;
+    padding: 12px;  /* Aumentando o padding do botão */
+    background: #007BFF;
+    color: #fff;
+    border: none;
+    border-radius: 6px;  /* Bordas mais arredondadas */
+    font-size: 18px;  /* Aumentando o tamanho da fonte do botão */
+    cursor: pointer;
+    transition: background-color 0.3s;  /* Suavizando a transição de cor */
+}
+
+/* Efeito ao passar o mouse no botão */
+.form-group button:hover {
+    background: #0056b3;
+}
+
+/* Estilo para os campos de erro ou aviso (se necessário) */
+.form-group .error {
+    color: #ff3333;
+    font-size: 14px;
+    margin-top: 5px;
+}

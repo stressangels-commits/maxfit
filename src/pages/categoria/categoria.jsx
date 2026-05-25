@@ -1,0 +1,141 @@
+import { useState, useEffect } from "react";
+import React from "react";
+import api from "axios";
+
+const Produto = () => {
+  const [usuarios, setProduto] = useState([]);
+  const [vcategoria, setCategoria] = useState([]);
+
+  // ==================== CAMPOS DO FORMULÁRIO ====================
+  const [vnome, setNome] = useState("");
+  const [vdesc, setDesc] = useState("");
+  const [vpreco, setPreco] = useState("");
+  const [vimg, setImg] = useState("");
+  const [vcategoriaId, setCategoriaId] = useState("");
+
+  // ==================== EDIÇÃO ====================
+  const [isEditing, setIsEditing] = useState(false); // true se estiver editando
+  const [editingId, setEditingId] = useState(null);  // id do produto que está editando
+
+  // ==================== BUSCAR PRODUTOS ====================
+  useEffect(() => {
+    api.get("http://localhost:3001/categoria")
+      .then(res => setProduto(res.data))
+      .catch(() => console.error("Erro ao buscar produtos"));
+  }, []);
+
+  // ==================== BUSCAR CATEGORIAS ====================
+  useEffect(() => {
+    api.get("http://localhost:3001/categoria")
+      .then(res => setCategoria(res.data))
+      .catch(() => console.error("Erro ao buscar categorias"));
+  }, []);
+
+  // ==================== CADASTRAR OU ATUALIZAR PRODUTO ====================
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    const dataToSend = {
+      nome: vnome,
+      descricao: vdesc,
+      precovenda: vpreco,
+      imagem: vimg,
+      categoria_id: vcategoriaId,
+      status: "Ativo"
+    };
+
+    try {
+      if (isEditing) {
+        // ======= INÍCIO DA ATUALIZAÇÃO (EDIÇÃO) =======
+        await api.put(`http://localhost:3001/categoria/${editingId}`, dataToSend);
+        // ======= FIM DA ATUALIZAÇÃO =======
+      } else {
+        await api.post("http://localhost:3001/categoria", dataToSend);
+      }
+
+      // Atualiza a lista após cadastrar ou editar
+      const res = await api.get("http://localhost:3001/categoria");
+      setProduto(res.data);
+      resetForm();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  // ==================== CARREGAR PRODUTO PARA EDIÇÃO ====================
+  const handleEdit = (prod) => {
+    setIsEditing(true);
+    setEditingId(prod.id);
+    setNome(prod.nome);
+    setDesc(prod.descricao);
+    setPreco(prod.precovenda);
+    setImg(prod.imagem);
+    setCategoriaId(prod.categoria_id || "");
+  };
+
+  // ==================== DELETAR PRODUTO ====================
+  const handleDelete = async (id) => {
+    try {
+      await api.delete(`http://localhost:3001/categoria/${id}`);
+      const res = await api.get("http://localhost:3001/categoria");
+      setProduto(res.data);
+    } catch (err) {
+      console.error("Erro ao deletar produto", err);
+    }
+  };
+
+  // ==================== RESETAR FORMULÁRIO ====================
+  const resetForm = () => {
+    setIsEditing(false);
+    setEditingId(null);
+    setNome("");
+    setDesc("");
+    setPreco("");
+    setImg("");
+    setCategoriaId("");
+  };
+
+  return (
+    <div>
+      <div className="app-container">
+        <div className="main-content">Cadastro de Produto</div>
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label>Nome</label>
+            <input type="text" value={vnome} required onChange={(e) => setNome(e.target.value)} />
+          </div>
+
+          
+
+<div className="form-group">
+  <button type="submit">{isEditing ? "Atualizar" : "Cadastrar"}</button>
+</div>
+
+{isEditing && (
+  <div className="form-group">
+    <button type="button" onClick={resetForm}>Cancelar</button>
+  </div>
+)}
+        </form>
+      </div>
+
+      <div className="app-container">
+        <div className="main-content">Produtos Cadastrados</div>
+        <ul>
+          {usuarios.map(produto => (
+            <li key={produto.id}>
+              {produto.nome} - {produto.descricao} - {produto.precovenda}
+              <div>
+                <button onClick={() => handleEdit(produto)}>Editar</button>
+                <button onClick={() => handleDelete(produto.id)}>Deletar</button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
+export default Produto; 

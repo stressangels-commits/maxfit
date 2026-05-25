@@ -1,0 +1,111 @@
+{
+  "produto": [
+    {
+      "nome": "halter",
+      "descricao": "10kg",
+      "precovenda": "12",
+      "categoria_id": "5",
+      "imagem": "data:image/webp;base64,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",
+      "status": "Ativo",
+      "id": "0bd7"
+    },
+    {
+      "id": "ce24",
+      "nome": "par de halteres",
+      "descricao": "",
+      "precovenda": "12",
+      "categoria_id": "5",
+      "imagem": "data:image/webp;base64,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",
+      "status": "Ativo"
+    }
+  ],
+  "categoria": [
+    {
+      "id": "1",
+      "nome": "Proteínas",
+      "descricao": "Whey, caseína e outros",
+      "tipo": "Suplemento"
+    },
+    {
+      "id": "2",
+      "nome": "Vitaminas",
+      "descricao": "Vitaminas e minerais",
+      "tipo": "Suplemento"
+    },
+    {
+      "id": "4",
+      "nome": "Máquinas",
+      "descricao": "Equipamentos de academia",
+      "tipo": "Equipamento"
+    },
+    {
+      "id": "5",
+      "nome": "Halteres",
+      "descricao": "Halteres, barras e anilhas",
+      "tipo": "Equipamento"
+    }
+  ],
+  "usuario": [
+    {
+      "nome": "pedro",
+      "email": "alanfabio123@gmail.com",
+      "senha": "123456",
+      "nivel_acesso": "admin",
+      "status": "ativo",
+      "imagem": "ativo",
+      "id": "a4f2"
+    },
+    {
+      "id": "1ad9",
+      "nome": "alan",
+      "email": "alanfabio123@gmail.com",
+      "senha": "123456",
+      "nivel_acesso": "admin",
+      "status": "ativo",
+      "imagem": ""
+    },
+    {
+      "id": "70d5",
+      "nome": "andréVPS",
+      "email": "andrevps@gmail.com",
+      "senha": "1234",
+      "nivel_acesso": "admin",
+      "status": "ativo",
+      "imagem": ""
+    },
+    {
+      "nome": "Andre",
+      "email": "andre444@gmail.com",
+      "senha": "12345678",
+      "nivel_acesso": "usuario",
+      "status": "ativo",
+      "id": "612c"
+    },
+    {
+      "id": "f9a1",
+      "nome": "clientetst",
+      "email": "cliente@gmail.com",
+      "senha": "123456",
+      "nivel_acesso": "usuario",
+      "status": "ativo"
+    },
+    {
+      "id": "f68e",
+      "nome": "admin",
+      "email": "admin@gmail.com",
+      "senha": "1234",
+      "nivel_acesso": "admin",
+      "status": "ativo"
+    },
+    {
+      "id": "95e2",
+      "nome": "jack",
+      "email": "jack@gmail.com",
+      "senha": "1234",
+      "nivel_acesso": "usuario",
+      "status": "ativo"
+    }
+  ],
+  "Generico": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}

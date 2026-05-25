@@ -1,0 +1,72 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 70px;
+  background: #0a0a0a;
+  border-bottom: 1px solid rgba(0, 230, 118, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.logo-icon {
+  font-size: 1.5rem;
+}
+
+.logo-text {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #f0f0f0;
+}
+
+.logo-accent {
+  color: #00e676;
+}
+
+.header-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.header-nav a {
+  color: #888;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+
+.header-nav a:hover {
+  color: #00e676;
+}
+
+.header-btn {
+  background: transparent;
+  border: 1px solid rgba(0, 230, 118, 0.4);
+  color: #00e676;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.header-btn:hover {
+  background: rgba(0, 230, 118, 0.1);
+}
+
+@media (max-width: 768px) {
+  .header { padding: 0 20px; }
+  .header-nav { gap: 15px; }
+  .header-nav a { font-size: 0.85rem; }
+}
